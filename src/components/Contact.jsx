@@ -1,11 +1,216 @@
+// import { useState } from "react";
+// import {
+//   FiGithub,
+//   FiLinkedin,
+//   FiMail,
+//   FiMapPin,
+//   FiSend,
+// } from "react-icons/fi";
+
+// function Contact() {
+//   const [formData, setFormData] = useState({
+//     name: "",
+//     email: "",
+//     subject: "",
+//     message: "",
+//   });
+//   const [loading, setLoading] = useState(false);
+//   const [status, setStatus] = useState("");
+
+//   const handleChange = (event) => {
+//     setFormData({ ...formData, [event.target.name]: event.target.value });
+//   };
+
+//   const handleSubmit = async (event) => {
+//     event.preventDefault();
+//     setLoading(true);
+//     setStatus("");
+
+//     try {
+//       const response = await fetch("http://localhost:5000/api/contact", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(formData),
+//       });
+//       const data = await response.json();
+
+//       if (!response.ok) {
+//         throw new Error(data.message || "Failed to send message.");
+//       }
+
+//       setStatus(data.message || "Your message has been sent.");
+//       setFormData({ name: "", email: "", subject: "", message: "" });
+//     } catch (error) {
+//       setStatus(error.message || "Something went wrong. Please try again.");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   return (
+//     <section
+//       id="contact"
+//       className="border-t border-slate-800 bg-slate-900/40 py-24"
+//     >
+//       <div className="mx-auto max-w-6xl px-6">
+//         <div className="mb-14 text-center">
+//           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-blue-500">
+//             Let's Connect
+//           </p>
+//           <h2 className="text-4xl font-extrabold text-white sm:text-5xl">
+//             Contact Me
+//           </h2>
+//           <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-blue-600" />
+//         </div>
+
+//         <div className="grid gap-12 lg:grid-cols-2">
+//           <div>
+//             <h3 className="text-2xl font-bold text-white">
+//               Let's work together
+//             </h3>
+//             <p className="mt-4 leading-7 text-slate-400">
+//               Have a project idea, opportunity, or just want to connect? Send me
+//               a message.
+//             </p>
+
+//             <div className="mt-8 flex items-center gap-4 text-slate-300">
+//               <FiMail className="text-blue-400" />
+//               <a
+//                 href="mailto:prakashkumarchalaune10@gmail.com"
+//                 className="transition hover:text-blue-400"
+//               >
+//                 prakashkumarchalaune10@gmail.com
+//               </a>
+//             </div>
+//             <div className="mt-4 flex items-center gap-4 text-slate-300">
+//               <FiMapPin className="text-blue-400" />
+//               <span>Salyan, Nepal</span>
+//             </div>
+
+//             <div className="mt-8 flex gap-5">
+//               <a
+//                 href="https://github.com/prakash88-tech"
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 aria-label="GitHub"
+//                 className="text-slate-400 transition hover:text-blue-400"
+//               >
+//                 <FiGithub size={22} />
+//               </a>
+//               <a
+//                 href="https://www.linkedin.com/in/prakash-chalaune-9b129031b/"
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 aria-label="LinkedIn"
+//                 className="text-slate-400 transition hover:text-blue-400"
+//               >
+//                 <FiLinkedin size={22} />
+//               </a>
+//             </div>
+//           </div>
+
+//           <form
+//             onSubmit={handleSubmit}
+//             className="space-y-5 rounded-xl border border-slate-800 bg-slate-950/80 p-6 sm:p-8"
+//           >
+//             <h3 className="text-xl font-bold text-white">Send Me a Message</h3>
+//             <div>
+//               <label
+//                 htmlFor="contact-name"
+//                 className="mb-2 block text-sm font-medium text-slate-300"
+//               >
+//                 Your Name
+//               </label>
+//               <input
+//                 id="contact-name"
+//                 name="name"
+//                 value={formData.name}
+//                 onChange={handleChange}
+//                 autoComplete="name"
+//                 required
+//                 className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="contact-email"
+//                 className="mb-2 block text-sm font-medium text-slate-300"
+//               >
+//                 Your Email
+//               </label>
+//               <input
+//                 id="contact-email"
+//                 type="email"
+//                 name="email"
+//                 value={formData.email}
+//                 onChange={handleChange}
+//                 autoComplete="email"
+//                 required
+//                 className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="contact-subject"
+//                 className="mb-2 block text-sm font-medium text-slate-300"
+//               >
+//                 Subject
+//               </label>
+//               <input
+//                 id="contact-subject"
+//                 name="subject"
+//                 value={formData.subject}
+//                 onChange={handleChange}
+//                 className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="contact-message"
+//                 className="mb-2 block text-sm font-medium text-slate-300"
+//               >
+//                 Your Message
+//               </label>
+//               <textarea
+//                 id="contact-message"
+//                 name="message"
+//                 value={formData.message}
+//                 onChange={handleChange}
+//                 rows="5"
+//                 required
+//                 className="w-full resize-y rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+//               />
+//             </div>
+//             <button
+//               type="submit"
+//               disabled={loading}
+//               className="flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
+//             >
+//               <FiSend />
+//               {loading ? "Sending..." : "Send Message"}
+//             </button>
+//             {status && (
+//               <p role="status" className="text-sm text-slate-300">
+//                 {status}
+//               </p>
+//             )}
+//           </form>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+// export default Contact;
+
 import { useState } from "react";
 import {
-  FaEnvelope,
-  FaGithub,
-  FaLinkedin,
-  FaMapMarkerAlt,
-  FaPaperPlane,
-} from "react-icons/fa";
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+  FiSend,
+} from "react-icons/fi";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -15,248 +220,252 @@ function Contact() {
     message: "",
   });
 
-  const handleChange = (e) => {
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  const handleChange = (event) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [event.target.name]: event.target.value,
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    const mailtoLink = `mailto:prakashkumarchalaune10@gmail.com
-      ?subject=${encodeURIComponent(formData.subject || "Portfolio Contact")}
-      &body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
+    setLoading(true);
+    setStatus("");
+    setIsError(false);
 
-    window.location.href = mailtoLink.replace(/\s/g, "");
+    try {
+      const response = await fetch(
+        "http://localhost:5001/api/contacts",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const contentType = response.headers.get("content-type");
+
+      if (!contentType || !contentType.includes("application/json")) {
+        throw new Error(
+          "Invalid server response. Please check your backend API route."
+        );
+      }
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send message.");
+      }
+
+      setStatus(data.message || "Your message has been sent successfully!");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("Contact Form Error:", error);
+      setIsError(true);
+      setStatus(
+        error.message || "Something went wrong. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <section
       id="contact"
-      className="py-20 bg-gray-50"
+      className="border-t border-slate-800 bg-slate-900/40 py-24"
     >
-      <div className="max-w-7xl mx-auto px-6">
-
-        {/* Section Heading */}
-        <div className="text-center mb-14">
-          <p className="text-blue-600 font-semibold text-lg">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-14 text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-blue-500">
             Let's Connect
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2">
+          <h2 className="text-4xl font-extrabold text-white sm:text-5xl">
             Contact Me
           </h2>
 
-          <div className="w-20 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+          <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-blue-600" />
         </div>
 
-        {/* Contact Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid gap-12 lg:grid-cols-2">
 
-          {/* Left Side */}
+          {/* Contact Information */}
+
           <div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-5">
+            <h3 className="text-2xl font-bold text-white">
               Let's work together
             </h3>
 
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              Have a project idea, internship opportunity, or just want
-              to connect? Feel free to contact me. I am always open to
-              discussing new projects, creative ideas, and opportunities.
+            <p className="mt-4 leading-7 text-slate-400">
+              Have a project idea, opportunity, or just want to connect?
+              Send me a message.
             </p>
 
-            {/* Email */}
-            <div className="flex items-center gap-5 mb-6">
-              <div
-                className="w-12 h-12 flex items-center justify-center
-                rounded-full bg-blue-100 text-blue-600 text-xl"
+            <div className="mt-8 flex items-center gap-4 text-slate-300">
+              <FiMail className="text-blue-400" />
+
+              <a
+                href="mailto:prakashkumarchalaune10@gmail.com"
+                className="transition hover:text-blue-400"
               >
-                <FaEnvelope />
-              </div>
-
-              <div>
-                <span className="block text-sm text-gray-500">
-                  Email
-                </span>
-
-                <a
-                  href="mailto:prakashkumarchalaune10@gmail.com"
-                  className="text-gray-800 font-medium
-                  hover:text-blue-600 transition"
-                >
-                  prakashkumarchalaune10@gmail.com
-                </a>
-              </div>
+                prakashkumarchalaune10@gmail.com
+              </a>
             </div>
 
-            {/* Location */}
-            <div className="flex items-center gap-5 mb-8">
-              <div
-                className="w-12 h-12 flex items-center justify-center
-                rounded-full bg-blue-100 text-blue-600 text-xl"
-              >
-                <FaMapMarkerAlt />
-              </div>
-
-              <div>
-                <span className="block text-sm text-gray-500">
-                  Location
-                </span>
-
-                <p className="text-gray-800 font-medium">
-                  Salyan, Nepal
-                </p>
-              </div>
+            <div className="mt-4 flex items-center gap-4 text-slate-300">
+              <FiMapPin className="text-blue-400" />
+              <span>Salyan, Nepal</span>
             </div>
 
-            {/* Social Media */}
-            <div>
-              <p className="text-gray-700 font-semibold mb-4">
-                Find me on
-              </p>
+            <div className="mt-8 flex gap-5">
+              <a
+                href="https://github.com/prakash88-tech"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="text-slate-400 transition hover:text-blue-400"
+              >
+                <FiGithub size={22} />
+              </a>
 
-              <div className="flex gap-4">
-
-                {/* GitHub */}
-                <a
-                  href="https://github.com/prakash88-tech"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="w-12 h-12 flex items-center justify-center
-                  rounded-full bg-gray-900 text-white text-xl
-                  hover:bg-blue-600 transition duration-300"
-                >
-                  <FaGithub />
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href="https://www.linkedin.com/in/prakash-chalaune-9b129031b/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="w-12 h-12 flex items-center justify-center
-                  rounded-full bg-blue-600 text-white text-xl
-                  hover:bg-blue-700 transition duration-300"
-                >
-                  <FaLinkedin />
-                </a>
-
-              </div>
+              <a
+                href="https://www.linkedin.com/in/prakash-chalaune-9b129031b/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="text-slate-400 transition hover:text-blue-400"
+              >
+                <FiLinkedin size={22} />
+              </a>
             </div>
           </div>
 
-          {/* Right Side - Contact Form */}
-          <div
-            className="bg-white p-8 rounded-2xl shadow-lg
-            border border-gray-100"
+          {/* Contact Form */}
+
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 rounded-xl border border-slate-800 bg-slate-950/80 p-6 sm:p-8"
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">
+            <h3 className="text-xl font-bold text-white">
               Send Me a Message
             </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-
-              {/* Name */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Name
-                </label>
-
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300
-                  rounded-lg outline-none focus:ring-2
-                  focus:ring-blue-500 focus:border-blue-500
-                  transition"
-                />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Email
-                </label>
-
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300
-                  rounded-lg outline-none focus:ring-2
-                  focus:ring-blue-500 focus:border-blue-500
-                  transition"
-                />
-              </div>
-
-              {/* Subject */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
-                </label>
-
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Enter subject"
-                  className="w-full px-4 py-3 border border-gray-300
-                  rounded-lg outline-none focus:ring-2
-                  focus:ring-blue-500 focus:border-blue-500
-                  transition"
-                />
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Your Message
-                </label>
-
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="6"
-                  placeholder="Write your message..."
-                  required
-                  className="w-full px-4 py-3 border border-gray-300
-                  rounded-lg outline-none resize-none
-                  focus:ring-2 focus:ring-blue-500
-                  focus:border-blue-500 transition"
-                ></textarea>
-              </div>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full flex items-center
-                justify-center gap-2 bg-blue-600
-                hover:bg-blue-700 text-white
-                font-semibold px-6 py-3 rounded-lg
-                transition duration-300 shadow-md
-                hover:shadow-lg"
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="mb-2 block text-sm font-medium text-slate-300"
               >
-                <FaPaperPlane />
-                Send Message
-              </button>
+                Your Name
+              </label>
 
-            </form>
-          </div>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                autoComplete="name"
+                required
+                className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Your Email
+              </label>
+
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                autoComplete="email"
+                required
+                className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-subject"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Subject
+              </label>
+
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                required
+                className="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Your Message
+              </label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                rows="5"
+                required
+                className="w-full resize-y rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
+            >
+              <FiSend />
+
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+
+            {status && (
+              <p
+                role="status"
+                className={`text-sm ${
+                  isError ? "text-red-400" : "text-green-400"
+                }`}
+              >
+                {status}
+              </p>
+            )}
+          </form>
+
         </div>
       </div>
     </section>

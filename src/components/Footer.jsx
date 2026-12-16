@@ -1,6 +1,7 @@
 import {
   FiGithub,
   FiLinkedin,
+  FiFacebook,
   FiHeart,
   FiArrowUp,
 } from "react-icons/fi";
@@ -47,6 +48,14 @@ function Footer() {
               className="rounded-lg border border-slate-800 p-3 text-slate-400 transition hover:border-blue-500 hover:text-blue-400"
             >
               <FiLinkedin />
+            </a>
+            <a
+              href="https://www.facebook.com/prakashjung8"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg border border-slate-800 p-3 text-slate-400 transition hover:border-blue-500 hover:text-blue-400"
+            >
+              <FiFacebook />
             </a>
 
             <a
